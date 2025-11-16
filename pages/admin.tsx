@@ -62,6 +62,8 @@ export default function AdminDashboard() {
       if (response.ok) {
         setSuccess(`✓ ${data.product.normalized_name} — Ingestion complete`)
         setUrl('')
+        setDebugInfo(data.debug)
+        setShowDebug(true)
 
         // Auto-summarize after ingestion
         setTimeout(() => {
@@ -72,6 +74,8 @@ export default function AdminDashboard() {
         fetchLogs()
       } else {
         setError(`✗ ${data.error}`)
+        setDebugInfo(data.debug)
+        setShowDebug(true)
       }
     } catch (err: any) {
       setError(`✗ ${err.message}`)
