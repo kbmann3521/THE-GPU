@@ -147,8 +147,14 @@ export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse
 ) {
-  // Verify cron secret
-  if (req.headers['x-vercel-cron-deployment-id'] !== process.env.CRON_SECRET) {
+  // Only allow POST requests from Vercel Cron
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method not allowed' })
+  }
+
+  // Optional: Add extra security with CRON_SECRET env variable
+  const cronSecret = req.headers['x-vercel-cron-secret'] || req.query.secret
+  if (process.env.CRON_SECRET && cronSecret !== process.env.CRON_SECRET) {
     return res.status(401).json({ error: 'Unauthorized' })
   }
 
