@@ -19,6 +19,7 @@ export default function AdminDashboard() {
   const [logs, setLogs] = useState<LogEntry[]>([])
   const [logsLoading, setLogsLoading] = useState(true)
   const [summarizing, setSummarizing] = useState<string | null>(null)
+  const [clearing, setClearing] = useState(false)
 
   // Fetch logs on component mount
   useEffect(() => {
