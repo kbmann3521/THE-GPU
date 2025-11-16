@@ -286,6 +286,13 @@ export default function AdminDashboard() {
                         {summarizing === log.productId ? 'Summarizing...' : 'Summarize'}
                       </button>
                     )}
+                    <button
+                      onClick={() => handleDelete(log.productId, log.productName)}
+                      className={styles.buttonSmallDanger}
+                      disabled={deleting === log.productId}
+                    >
+                      {deleting === log.productId ? 'Deleting...' : 'Delete'}
+                    </button>
                   </div>
                 </div>
               ))}
