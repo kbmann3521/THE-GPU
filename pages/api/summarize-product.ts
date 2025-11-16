@@ -159,6 +159,9 @@ export default async function handler(
 
     const summary = JSON.parse(content)
 
+    const cleanedPros = cleanTextContent(summary.pros)
+    const cleanedCons = cleanTextContent(summary.cons)
+
     // Upsert sentiment summary
     const { data: sentimentData, error: sentimentError } = await supabase
       .from('gpu_sentiment')
@@ -174,8 +177,8 @@ export default async function handler(
             sentiment_performance_score: summary.sentiment_performance_score,
             sentiment_user_satisfaction: summary.sentiment_user_satisfaction,
             sentiment_ai_confidence: summary.sentiment_ai_confidence,
-            pros: summary.pros,
-            cons: summary.cons,
+            pros: cleanedPros,
+            cons: cleanedCons,
             summary: summary.summary,
             recommended_uses: summary.recommended_uses,
             best_for_1080p: summary.best_for_1080p,
