@@ -172,7 +172,7 @@ export default async function handler(
       return res.status(500).json({ error: `Sentiment insert error: ${sentimentError.message}` })
     }
 
-    res.status(200).json({
+    return res.status(200).json({
       success: true,
       productId,
       summary: sentimentData,
