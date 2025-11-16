@@ -12,15 +12,17 @@ const openai = new OpenAI({
 })
 
 interface ProductData {
-  brand: string | null
-  model: string | null
-  family: string | null
-  variant: string | null
-  vram_gb: number | null
-  cooler_type: string | null
-  product_title: string | null
-  retailer: string | null
-  normalized_name: string | null
+  url: string
+  brand: string
+  model: string
+  family: string
+  variant: string
+  vram_gb: number
+  cooler_type: string
+  product_title: string
+  retailer: string
+  special_features: string
+  normalized_name: string
 }
 
 interface ChunkData {
