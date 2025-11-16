@@ -80,6 +80,7 @@ export default function ProductsPage() {
           variant,
           vram_gb,
           cooler_type,
+          retailer,
           url,
           created_at,
           gpu_sentiment (
