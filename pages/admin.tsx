@@ -187,6 +187,31 @@ export default function AdminDashboard() {
 
           {error && <div className={styles.error}>{error}</div>}
           {success && <div className={styles.success}>{success}</div>}
+
+          {debugInfo && showDebug && (
+            <div className={styles.debugPanel}>
+              <button
+                className={styles.debugToggle}
+                onClick={() => setShowDebug(!showDebug)}
+              >
+                {showDebug ? '▼' : '▶'} Debug Info
+              </button>
+              {showDebug && (
+                <div className={styles.debugContent}>
+                  <div className={styles.debugSection}>
+                    <h4 className={styles.debugTitle}>OpenAI Response:</h4>
+                    <pre className={styles.debugCode}>
+                      {JSON.stringify(debugInfo.openaiResponse, null, 2)}
+                    </pre>
+                  </div>
+                  <div className={styles.debugSection}>
+                    <h4 className={styles.debugTitle}>Prompt (first 500 chars):</h4>
+                    <pre className={styles.debugCode}>{debugInfo.prompt}</pre>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
         </section>
 
         {/* Logs Section */}
