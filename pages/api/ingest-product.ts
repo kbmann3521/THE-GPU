@@ -165,47 +165,35 @@ export default async function handler(
 
     const prompt = INGESTION_PROMPT.replace("{{URL}}", url)
 
-    // ⭐ WEB SEARCH ENABLED VIA RESPONSES API
-    const response = await fetch("https://api.openai.com/v1/responses", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${openaiKey}`,
-      },
-      body: JSON.stringify({
-        model: "gpt-4o",
-        tools: [{ type: "web_search" }],
-        input: [
-          {
-            role: "user",
-            content: [{ type: "input_text", text: prompt }],
-          },
-        ],
-        max_output_tokens: 1600,
-        temperature: 0,
-      }),
+    // Call OpenAI Chat Completions with gpt-4o (has web search capability)
+    const chatResponse = await openai.chat.completions.create({
+      model: "gpt-4o",
+      messages: [
+        {
+          role: "user",
+          content: prompt,
+        },
+      ],
+      temperature: 0,
+      response_format: { type: "json_object" },
     })
 
-    if (!response.ok) {
-      const err = await response.text()
-      console.error('OpenAI API error:', err)
-      return res.status(500).json({ error: `OpenAI error: ${err}` })
+    const content = chatResponse.choices[0].message.content
+    if (!content) {
+      return res.status(500).json({ error: "No response from OpenAI" })
     }
-
-    const resultData = await response.json()
-    console.error("OpenAI Responses API response:", JSON.stringify(resultData, null, 2))
 
     let output: IngestionResult
     try {
-      const outputText = resultData.output_text || resultData.output || resultData.content || resultData.text
-      if (!outputText) {
-        console.error("No output found in response:", resultData)
-        return res.status(500).json({ error: "No output from model", details: resultData })
-      }
-      output = JSON.parse(typeof outputText === "string" ? outputText : JSON.stringify(outputText))
+      output = JSON.parse(content)
     } catch (e: any) {
-      console.error("JSON parse error:", e, "input:", resultData)
+      console.error("JSON parse error:", e, "content:", content)
       return res.status(500).json({ error: `Invalid JSON from model: ${e.message}` })
+    }
+
+    if (!output.product || !output.chunks) {
+      console.error("Missing product or chunks in response:", output)
+      return res.status(500).json({ error: "Missing product or chunks in response" })
     }
 
     // Insert product record
