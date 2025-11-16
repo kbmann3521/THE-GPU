@@ -57,17 +57,23 @@ DO NOT produce a final summary (that is a separate task).
 
 Extract ONLY the following fields:
 
-- brand
-- model
-- family
-- variant
-- vram_gb
-- cooler_type
-- product_title
-- retailer
-- normalized_name (brand + model + variant)
+- url: The URL provided
+- brand: GPU manufacturer (NVIDIA, AMD, Intel)
+- model: GPU model (e.g., "RTX 3060", "RTX 4070 Ti", "RX 7700")
+- family: The product line/series from the manufacturer. MUST be one of: Ventus, Twin Edge, Eagle, Windforce, Aero ITX, Phoenix, TUF, ROG Strix, XLR8, Revel, Uprising, Epic-X, AMP, AMP White, Vision, XC, XC Black, NB, BattleAx, iChill, EX, EXOC, SG, Ultra, White Edition, Sakura, Cute Edition. If none match, use "Standard".
+- variant: Product variant/edition (e.g., "OC", "LHR", "Dual OC"). If none specified, use "Standard".
+- vram_gb: Integer VRAM in GB (must be a number, e.g., 6, 8, 12, 16)
+- cooler_type: MUST be one of: "single", "dual", or "trio" (based on fan count)
+- product_title: Full product name/title from the website
+- retailer: Store/website name (e.g., "BestBuy", "Newegg", "Walmart")
+- special_features: Cooling/tech features. MUST be one of: IceStorm, IceStorm 2.0, FireStorm Software, FREEZE Fan Stop, Active Fan Control, Axial-Tech Fans, 0dB Technology, MaxContact, AURA Sync RGB, Dual BIOS, Torx Fan 3.0, Torx Fan 4.0, Twin Frozr, Zero Frozr, TRI FROZR 2, Core Pipe, Mystic Light RGB, Windforce Cooling, Alternate Spinning, 3D Active Fan, Screen Cooling, RGB Fusion, EPIC-X RGB, iGame Center, FrostBlade Fans, None. If multiple features apply, list them comma-separated.
+- normalized_name: Combine brand + model + family + variant (e.g., "MSI RTX 3060 Ventus OC")
 
-Return null for anything you cannot confirm explicitly.
+CRITICAL: Do NOT return null for any field. Use sensible defaults:
+- If family cannot be identified, use "Standard"
+- If variant is not specified, use "Standard"
+- If cooler_type cannot be determined, use "dual"
+- If special_features cannot be identified, use "None"
 
 ---
 
@@ -100,14 +106,16 @@ NO final analysis or scoring.
 
 {
   "product": {
+    "url": "",
     "brand": "",
     "model": "",
     "family": "",
     "variant": "",
-    "vram_gb": null,
-    "cooler_type": "",
+    "vram_gb": 0,
+    "cooler_type": "dual",
     "product_title": "",
     "retailer": "",
+    "special_features": "",
     "normalized_name": ""
   },
   "chunks": [
