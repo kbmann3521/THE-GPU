@@ -144,13 +144,16 @@ export default function ProductsPage() {
                       <p className={styles.productSpecs}>
                         {product.vram_gb}GB • {product.cooler_type} • {product.family}
                       </p>
+                      {product.retailer && (
+                        <p className={styles.retailerName}>{product.retailer}</p>
+                      )}
                     </div>
                     {hasSentiment && (
                       <div className={styles.trustScore}>
                         <div className={styles.scoreCircle}>
-                          <span className={styles.scoreText}>{sentiment.sentiment_overall}</span>
+                          <span className={styles.scoreText}>{sentiment.sentiment_value_score}</span>
                         </div>
-                        <p className={styles.scoreLabel}>Trust Score</p>
+                        <p className={styles.scoreLabel}>Value Score</p>
                       </div>
                     )}
                   </div>
