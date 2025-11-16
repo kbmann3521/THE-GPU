@@ -205,7 +205,7 @@ export default function AdminDashboard() {
                     </pre>
                   </div>
                   <div className={styles.debugSection}>
-                    <h4 className={styles.debugTitle}>Prompt (first 500 chars):</h4>
+                    <h4 className={styles.debugTitle}>Full Prompt:</h4>
                     <pre className={styles.debugCode}>{debugInfo.prompt}</pre>
                   </div>
                 </div>
