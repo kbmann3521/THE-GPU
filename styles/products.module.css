@@ -394,6 +394,23 @@
   line-height: 1.5;
 }
 
+.performanceFlags {
+  margin-bottom: 24px;
+}
+
+.flagsTitle {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 12px 0;
+  color: #333;
+}
+
+.flagsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+}
+
 .usesSection {
   margin-bottom: 24px;
   padding: 12px;
