@@ -56,13 +56,13 @@ export default async function handler(
       }
     })
 
-    res.status(200).json({
+    return res.status(200).json({
       success: true,
       logs,
       total: logs.length,
     })
   } catch (error: any) {
     console.error('Logs fetch error:', error)
-    res.status(500).json({ error: error.message || 'Failed to fetch logs' })
+    return res.status(500).json({ error: error.message || 'Failed to fetch logs' })
   }
 }
