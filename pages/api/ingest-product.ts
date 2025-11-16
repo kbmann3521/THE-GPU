@@ -180,7 +180,9 @@ export default async function handler(
         ],
         max_output_tokens: 1600,
         temperature: 0,
-        response_format: { type: "json_object" },
+        text: {
+          format: { type: "json_object" },
+        },
       }),
     })
 
