@@ -111,6 +111,33 @@ export default function AdminDashboard() {
     }
   }
 
+  const handleDelete = async (productId: string, productName: string) => {
+    if (!window.confirm(`Delete "${productName}" and all associated data?`)) {
+      return
+    }
+
+    setDeleting(productId)
+    try {
+      const response = await fetch(`/api/admin/delete-product?productId=${productId}`, {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+      })
+
+      const data = await response.json()
+
+      if (response.ok) {
+        setSuccess(`✓ ${productName} deleted successfully`)
+        fetchLogs()
+      } else {
+        setError(`✗ Failed to delete: ${data.error}`)
+      }
+    } catch (err: any) {
+      setError(`✗ ${err.message}`)
+    } finally {
+      setDeleting(null)
+    }
+  }
+
   const handleClearData = async () => {
     if (!window.confirm('Are you absolutely sure? This will delete ALL products and sentiment data.')) {
       return
