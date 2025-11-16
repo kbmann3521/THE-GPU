@@ -120,7 +120,7 @@ NO final analysis or scoring.
 
 async function embedText(text: string): Promise<number[]> {
   const response = await openai.embeddings.create({
-    model: 'text-embedding-3-large',
+    model: 'text-embedding-3-small',
     input: text,
   })
   return response.data[0].embedding
@@ -212,6 +212,6 @@ export default async function handler(
     })
   } catch (error: any) {
     console.error('Ingestion error:', error)
-    res.status(500).json({ error: error.message || 'Ingestion failed' })
+    return res.status(500).json({ error: error.message || 'Ingestion failed' })
   }
 }
