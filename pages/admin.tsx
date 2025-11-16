@@ -138,8 +138,20 @@ export default function AdminDashboard() {
   return (
     <div className={styles.container}>
       <div className={styles.header}>
-        <h1 className={styles.title}>GPU Intelligence Platform</h1>
-        <p className={styles.subtitle}>Admin Dashboard</p>
+        <div className={styles.headerTop}>
+          <div>
+            <h1 className={styles.title}>GPU Intelligence Platform</h1>
+            <p className={styles.subtitle}>Admin Dashboard</p>
+          </div>
+          <button
+            onClick={handleClearData}
+            className={styles.buttonDanger}
+            disabled={clearing}
+            title="Clear all data from the database"
+          >
+            {clearing ? 'Clearing...' : 'Clear All Data'}
+          </button>
+        </div>
       </div>
 
       <div className={styles.content}>
