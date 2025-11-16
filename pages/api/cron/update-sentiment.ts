@@ -209,15 +209,36 @@ export default async function handler(
         const sentimentOverall = calculateSentimentOverall(allChunks)
         const sentimentValueScore = calculateValueScore(product, sentimentOverall)
 
-        // Update product with new scores
+        // Upsert sentiment summary
         const { error: updateError } = await supabase
-          .from('products')
-          .update({
-            sentiment_overall: sentimentOverall,
-            sentiment_value_score: sentimentValueScore,
-            updated_at: new Date().toISOString(),
-          })
-          .eq('id', product.id)
+          .from('gpu_sentiment')
+          .upsert(
+            [
+              {
+                product_id: product.id,
+                sentiment_overall: sentimentOverall,
+                sentiment_value_score: sentimentValueScore,
+                sentiment_reliability_score: Math.round(
+                  allChunks.filter((c) => c.category === 'reliability').reduce((sum, c) => sum + c.sentiment, 0) /
+                    Math.max(allChunks.filter((c) => c.category === 'reliability').length, 1)
+                ),
+                sentiment_cooling_score: Math.round(
+                  allChunks.filter((c) => c.category === 'thermals').reduce((sum, c) => sum + c.sentiment, 0) /
+                    Math.max(allChunks.filter((c) => c.category === 'thermals').length, 1)
+                ),
+                sentiment_noise_score: Math.round(
+                  allChunks.filter((c) => c.category === 'noise').reduce((sum, c) => sum + c.sentiment, 0) /
+                    Math.max(allChunks.filter((c) => c.category === 'noise').length, 1)
+                ),
+                sentiment_performance_score: Math.round(
+                  allChunks.filter((c) => c.category === 'performance').reduce((sum, c) => sum + c.sentiment, 0) /
+                    Math.max(allChunks.filter((c) => c.category === 'performance').length, 1)
+                ),
+                updated_at: new Date().toISOString(),
+              },
+            ],
+            { onConflict: 'product_id' }
+          )
 
         if (updateError) throw updateError
 
