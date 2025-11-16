@@ -5,9 +5,17 @@
 }
 
 .header {
-  text-align: center;
   color: white;
   margin-bottom: 40px;
+}
+
+.headerTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto;
 }
 
 .title {
