@@ -69,44 +69,39 @@ export default function ProductsPage() {
 
   const fetchProducts = async () => {
     try {
-      const { data, error } = await supabase
+      const { data: productsData, error: productsError } = await supabase
         .from('products')
-        .select(`
-          id,
-          normalized_name,
-          brand,
-          model,
-          family,
-          variant,
-          vram_gb,
-          cooler_type,
-          retailer,
-          url,
-          created_at,
-          gpu_sentiment (
-            sentiment_overall,
-            sentiment_value_score,
-            sentiment_reliability_score,
-            sentiment_cooling_score,
-            sentiment_noise_score,
-            sentiment_performance_score,
-            sentiment_user_satisfaction,
-            sentiment_ai_confidence,
-            pros,
-            cons,
-            summary,
-            recommended_uses,
-            best_for_1080p,
-            best_for_1440p,
-            best_for_4k,
-            thermals_hot,
-            noise_loud
-          )
-        `)
+        .select('*')
         .order('created_at', { ascending: false })
 
-      if (error) throw error
-      setProducts((data as Product[]) || [])
+      if (productsError) throw productsError
+
+      if (!productsData || productsData.length === 0) {
+        setProducts([])
+        return
+      }
+
+      const productIds = productsData.map((p: any) => p.id)
+
+      const { data: sentimentData, error: sentimentError } = await supabase
+        .from('gpu_sentiment')
+        .select('*')
+        .in('product_id', productIds)
+
+      if (sentimentError) throw sentimentError
+
+      const sentimentMap = new Map(
+        (sentimentData || []).map((s: any) => [s.product_id, s])
+      )
+
+      const enrichedProducts = productsData.map((product: any) => ({
+        ...product,
+        gpu_sentiment: sentimentMap.has(product.id)
+          ? [sentimentMap.get(product.id)]
+          : [],
+      }))
+
+      setProducts((enrichedProducts as Product[]) || [])
     } catch (error) {
       console.error('Failed to fetch products:', error)
     } finally {
