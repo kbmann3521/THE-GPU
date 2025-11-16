@@ -54,41 +54,46 @@ You MUST confirm that each sentiment chunk applies ONLY to the exact product and
 
 ---
 
-# PART 1 — IDENTIFY THE GPU (for products table)
+# PART 1 — IDENTIFY THE GPU (ANTI-HALLUCINATION RULES)
 
-Extract ONLY the following fields:
+Extract ONLY the following fields by reading the ACTUAL page content:
 
 - brand: AIB manufacturer (MSI, ASUS, Zotac, Gigabyte, EVGA)
 - model: GPU core model only (e.g., "RTX 3060", "RTX 4070 Ti")
 
-- family: MUST be one of:
+- family: MUST match EXACTLY on the page. Do NOT infer. Acceptable values:
   Ventus, Twin Edge, Eagle, Windforce, Aero ITX, Phoenix, TUF, ROG Strix,
   XLR8, Revel, Uprising, Epic-X, AMP, AMP White, Vision, XC, XC Black,
   NB, BattleAx, iChill, EX, EXOC, SG, Ultra, White Edition, Sakura, Cute Edition.
-  If none match, return null.
+  ⚠️ ANTI-HALLUCINATION: If the detected family name does not appear EXACTLY in the product title or specs from the page, return null.
+  ⚠️ ANTI-HALLUCINATION: Never use general knowledge or common naming patterns. Only use content VERIFIED by web_search.
 
 - variant: e.g., OC, LHR, White Edition, Black Edition, Super.
-  If none is explicitly stated, return null.
+  ⚠️ ANTI-HALLUCINATION: Only include if EXPLICITLY stated in product title or specs. Never assume. Return null if absent.
 
-- vram_gb: Integer VRAM (6, 8, 12, 16)
-- cooler_type: "single", "dual", or "triple"
-- product_title: Full product name from the page
-- retailer: Domain of the store
-- special_features: Comma-separated list of ONLY:
+- vram_gb: Integer VRAM (6, 8, 12, 16). Must be stated on page.
+- cooler_type: Determine ONLY from explicit evidence (fan count in images or specs).
+  ⚠️ ANTI-HALLUCINATION: If you detect 3 fans or "3X"/"Triple", use "triple".
+  ⚠️ ANTI-HALLUCINATION: If you detect 2 fans or "2X"/"Dual", use "dual".
+  ⚠️ ANTI-HALLUCINATION: If you detect 1 fan or "Single", use "single".
+  ⚠️ ANTI-HALLUCINATION: NEVER default to "dual" if uncertain. Return null instead.
+
+- product_title: Full product name from the page. Copy exactly.
+- retailer: Domain of the store (e.g., "bestbuy.com", "newegg.com")
+- special_features: Comma-separated list of features that EXPLICITLY appear on the page.
+  ⚠️ ANTI-HALLUCINATION: Only include special_features if they are EXPLICITLY listed on the retailer page.
+  ⚠️ ANTI-HALLUCINATION: Never include features solely because they are typically associated with the brand (e.g., never assume Windforce features if not listed).
+  Acceptable features:
   IceStorm, IceStorm 2.0, FireStorm Software, FREEZE Fan Stop, Active Fan Control,
   Axial-Tech Fans, 0dB Technology, MaxContact, AURA Sync RGB, Dual BIOS,
   Torx Fan 3.0, Torx Fan 4.0, Twin Frozr, Zero Frozr, TRI FROZR 2, Core Pipe,
   Mystic Light RGB, Windforce Cooling, Alternate Spinning, 3D Active Fan,
   Screen Cooling, RGB Fusion, EPIC-X RGB, iGame Center, FrostBlade Fans.
-  If none appear, return "None".
+  Return null if none appear on the page.
 
 - normalized_name:
   Combine brand + model + family + variant (omit nulls).
   Example: "MSI RTX 3060 Ventus 2X OC"
-
-Rules:
-- Use ONLY info visible on the page or obtained directly via web_search.
-- DO NOT guess or infer technical details.
 
 ---
 
