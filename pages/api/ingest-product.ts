@@ -240,6 +240,10 @@ export default async function handler(
       productId,
       chunksInserted: chunkRows.length,
       product: output.product,
+      debug: {
+        prompt: prompt.substring(0, 500) + "...",
+        openaiResponse: output,
+      },
     })
   } catch (error: any) {
     console.error("Ingest Error:", error)
