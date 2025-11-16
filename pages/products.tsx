@@ -194,7 +194,22 @@ export default function ProductsPage() {
               ✕
             </button>
 
-            <h2 className={styles.modalTitle}>{selectedProduct.normalized_name}</h2>
+            <div className={styles.modalHeader}>
+              <div>
+                <h2 className={styles.modalTitle}>{selectedProduct.normalized_name}</h2>
+                {selectedProduct.retailer && (
+                  <p className={styles.modalRetailer}>{selectedProduct.retailer}</p>
+                )}
+              </div>
+              {selectedProduct.gpu_sentiment[0] && (
+                <div className={styles.modalScoreCircle}>
+                  <span className={styles.modalScoreValue}>
+                    {selectedProduct.gpu_sentiment[0].sentiment_value_score}
+                  </span>
+                  <span className={styles.modalScoreLabel}>Value</span>
+                </div>
+              )}
+            </div>
 
             {selectedProduct.gpu_sentiment[0] ? (
               <>
@@ -211,10 +226,20 @@ export default function ProductsPage() {
                     <span className={styles.specLabel}>Family</span>
                     <span className={styles.specValue}>{selectedProduct.family}</span>
                   </div>
+                  {selectedProduct.variant && (
+                    <div className={styles.specItem}>
+                      <span className={styles.specLabel}>Variant</span>
+                      <span className={styles.specValue}>{selectedProduct.variant}</span>
+                    </div>
+                  )}
+                </div>
+
+                <div className={styles.summarySection}>
+                  <p className={styles.summaryText}>{selectedProduct.gpu_sentiment[0].summary}</p>
                 </div>
 
                 <div className={styles.scoreSection}>
-                  <h3 className={styles.scoreTitle}>Sentiment Scores</h3>
+                  <h3 className={styles.scoreTitle}>Performance Scores</h3>
                   <ScoreBar
                     label="Overall"
                     value={selectedProduct.gpu_sentiment[0].sentiment_overall}
@@ -224,6 +249,18 @@ export default function ProductsPage() {
                     value={selectedProduct.gpu_sentiment[0].sentiment_performance_score}
                   />
                   <ScoreBar
+                    label="Reliability"
+                    value={selectedProduct.gpu_sentiment[0].sentiment_reliability_score}
+                  />
+                  <ScoreBar
+                    label="User Satisfaction"
+                    value={selectedProduct.gpu_sentiment[0].sentiment_user_satisfaction}
+                  />
+                </div>
+
+                <div className={styles.scoreSection}>
+                  <h3 className={styles.scoreTitle}>Physical Characteristics</h3>
+                  <ScoreBar
                     label="Cooling"
                     value={selectedProduct.gpu_sentiment[0].sentiment_cooling_score}
                   />
@@ -231,23 +268,48 @@ export default function ProductsPage() {
                     label="Noise"
                     value={selectedProduct.gpu_sentiment[0].sentiment_noise_score}
                   />
+                </div>
+
+                <div className={styles.scoreSection}>
+                  <h3 className={styles.scoreTitle}>Value & Confidence</h3>
                   <ScoreBar
-                    label="Reliability"
-                    value={selectedProduct.gpu_sentiment[0].sentiment_reliability_score}
-                  />
-                  <ScoreBar
-                    label="Value"
+                    label="Value Score"
                     value={selectedProduct.gpu_sentiment[0].sentiment_value_score}
                   />
+                  <ScoreBar
+                    label="AI Confidence"
+                    value={selectedProduct.gpu_sentiment[0].sentiment_ai_confidence}
+                  />
+                </div>
+
+                <div className={styles.performanceFlags}>
+                  <h3 className={styles.flagsTitle}>Performance Tiers</h3>
+                  <div className={styles.flagsGrid}>
+                    {selectedProduct.gpu_sentiment[0].best_for_1080p && (
+                      <span className={`${styles.flag} ${styles.positive}`}>✓ Best for 1080p</span>
+                    )}
+                    {selectedProduct.gpu_sentiment[0].best_for_1440p && (
+                      <span className={`${styles.flag} ${styles.positive}`}>✓ Best for 1440p</span>
+                    )}
+                    {selectedProduct.gpu_sentiment[0].best_for_4k && (
+                      <span className={`${styles.flag} ${styles.positive}`}>✓ Best for 4K</span>
+                    )}
+                    {selectedProduct.gpu_sentiment[0].thermals_hot && (
+                      <span className={`${styles.flag} ${styles.warning}`}>⚠ Runs Hot</span>
+                    )}
+                    {selectedProduct.gpu_sentiment[0].noise_loud && (
+                      <span className={`${styles.flag} ${styles.warning}`}>⚠ Noisy</span>
+                    )}
+                  </div>
                 </div>
 
                 <div className={styles.proscons}>
                   <div className={styles.prosSection}>
-                    <h4 className={styles.proTitle}>Pros</h4>
+                    <h4 className={styles.proTitle}>Strengths</h4>
                     <p className={styles.proText}>{selectedProduct.gpu_sentiment[0].pros}</p>
                   </div>
                   <div className={styles.consSection}>
-                    <h4 className={styles.conTitle}>Cons</h4>
+                    <h4 className={styles.conTitle}>Weaknesses</h4>
                     <p className={styles.conText}>{selectedProduct.gpu_sentiment[0].cons}</p>
                   </div>
                 </div>
