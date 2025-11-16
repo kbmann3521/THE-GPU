@@ -103,6 +103,29 @@
   cursor: not-allowed;
 }
 
+.buttonDanger {
+  padding: 10px 20px;
+  background: #f44336;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s, background 0.2s;
+  white-space: nowrap;
+}
+
+.buttonDanger:hover:not(:disabled) {
+  background: #d32f2f;
+  transform: translateY(-2px);
+}
+
+.buttonDanger:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .buttonSmall {
   padding: 8px 16px;
   background: #667eea;
