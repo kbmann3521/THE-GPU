@@ -241,7 +241,7 @@ export default async function handler(
       chunksInserted: chunkRows.length,
       product: output.product,
       debug: {
-        prompt: prompt.substring(0, 500) + "...",
+        prompt: prompt,
         openaiResponse: output,
       },
     })
