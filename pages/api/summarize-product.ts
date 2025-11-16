@@ -20,18 +20,21 @@ You have been given:
 Your job is to synthesize these chunks into:
 - Overall sentiment score (0-100)
 - Specific scores for: value, reliability, cooling, noise, performance, user_satisfaction, ai_confidence
-- Pros (bullet list, max 5)
-- Cons (bullet list, max 5)
+- Pros (max 5, separated by comma)
+- Cons (max 5, separated by comma)
 - Summary (1-2 sentences)
 - Recommended uses
 - Boolean flags: best_for_1080p, best_for_1440p, best_for_4k, thermals_hot, noise_loud
-- Competitors (list of similar GPUs)
-- Better value alternatives
+- Competitors (array of similar GPUs)
+- Better value alternatives (array of GPUs)
 
 Analyze the sentiment chunks to extract patterns and trends.
 Be conservative with scores — only assign high scores if sentiment clearly supports it.
 Flag thermals_hot=true only if multiple chunks mention heat.
 Flag noise_loud=true only if multiple chunks mention excessive noise.
+
+IMPORTANT: For "pros" and "cons", provide plain text without any brackets, quotes, or array formatting.
+Use comma separators only. Example: "Excellent cooling, Reliable performance, Good value for money"
 
 Product: {{PRODUCT_IDENTITY}}
 
@@ -48,8 +51,8 @@ Return a JSON object with these exact fields:
   "sentiment_performance_score": 0-100,
   "sentiment_user_satisfaction": 0-100,
   "sentiment_ai_confidence": 0-100,
-  "pros": "bullet list",
-  "cons": "bullet list",
+  "pros": "comma-separated plain text without brackets or quotes",
+  "cons": "comma-separated plain text without brackets or quotes",
   "summary": "1-2 sentences",
   "recommended_uses": "description",
   "best_for_1080p": boolean,
