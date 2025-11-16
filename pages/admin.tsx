@@ -104,6 +104,37 @@ export default function AdminDashboard() {
     }
   }
 
+  const handleClearData = async () => {
+    if (!window.confirm('Are you absolutely sure? This will delete ALL products and sentiment data.')) {
+      return
+    }
+
+    setClearing(true)
+    setError('')
+    setSuccess('')
+
+    try {
+      const response = await fetch('/api/admin/clear-data', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+      })
+
+      const data = await response.json()
+
+      if (response.ok) {
+        setSuccess('✓ All data cleared successfully')
+        setUrl('')
+        fetchLogs()
+      } else {
+        setError(`✗ ${data.error}`)
+      }
+    } catch (err: any) {
+      setError(`✗ ${err.message}`)
+    } finally {
+      setClearing(false)
+    }
+  }
+
   return (
     <div className={styles.container}>
       <div className={styles.header}>
