@@ -1,8 +1,11 @@
 // pages/api/ingest.ts
 import { NextApiRequest, NextApiResponse } from 'next'
 import { createClient } from '@supabase/supabase-js'
+import { OpenAI } from 'openai'
 
-// OpenAI Responses API uses fetch, no SDK needed
+const openai = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY,
+})
 const openaiKey = process.env.OPENAI_API_KEY!
 
 const supabase = createClient(
