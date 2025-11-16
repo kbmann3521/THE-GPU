@@ -179,6 +179,6 @@ export default async function handler(
     })
   } catch (error: any) {
     console.error('Summarization error:', error)
-    res.status(500).json({ error: error.message || 'Summarization failed' })
+    return res.status(500).json({ error: error.message || 'Summarization failed' })
   }
 }
