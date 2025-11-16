@@ -188,6 +188,7 @@ export default async function handler(
 
     if (!response.ok) {
       const err = await response.text()
+      console.error('OpenAI API error:', err)
       return res.status(500).json({ error: `OpenAI error: ${err}` })
     }
 
