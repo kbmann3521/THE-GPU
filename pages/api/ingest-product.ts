@@ -170,7 +170,7 @@ export default async function handler(
         Authorization: `Bearer ${openaiKey}`,
       },
       body: JSON.stringify({
-        model: "gpt-4.1",
+        model: "gpt-4o",
         tools: [{ type: "web_search" }],
         input: [
           {
@@ -180,7 +180,6 @@ export default async function handler(
         ],
         max_output_tokens: 1600,
         temperature: 0,
-        output: { type: "json_object" },
       }),
     })
 
