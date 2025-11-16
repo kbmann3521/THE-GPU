@@ -57,23 +57,39 @@ DO NOT produce a final summary (that is a separate task).
 
 Extract ONLY the following fields:
 
-- url: The URL provided
-- brand: GPU manufacturer (NVIDIA, AMD, Intel)
-- model: GPU model (e.g., "RTX 3060", "RTX 4070 Ti", "RX 7700")
-- family: The product line/series from the manufacturer. MUST be one of: Ventus, Twin Edge, Eagle, Windforce, Aero ITX, Phoenix, TUF, ROG Strix, XLR8, Revel, Uprising, Epic-X, AMP, AMP White, Vision, XC, XC Black, NB, BattleAx, iChill, EX, EXOC, SG, Ultra, White Edition, Sakura, Cute Edition. If none match, use "Standard".
-- variant: Product variant/edition (e.g., "OC", "LHR", "Dual OC"). If none specified, use "Standard".
-- vram_gb: Integer VRAM in GB (must be a number, e.g., 6, 8, 12, 16)
-- cooler_type: MUST be one of: "single", "dual", or "trio" (based on fan count)
-- product_title: Full product name/title from the website
-- retailer: Store/website name (e.g., "BestBuy", "Newegg", "Walmart")
-- special_features: Cooling/tech features. MUST be one of: IceStorm, IceStorm 2.0, FireStorm Software, FREEZE Fan Stop, Active Fan Control, Axial-Tech Fans, 0dB Technology, MaxContact, AURA Sync RGB, Dual BIOS, Torx Fan 3.0, Torx Fan 4.0, Twin Frozr, Zero Frozr, TRI FROZR 2, Core Pipe, Mystic Light RGB, Windforce Cooling, Alternate Spinning, 3D Active Fan, Screen Cooling, RGB Fusion, EPIC-X RGB, iGame Center, FrostBlade Fans, None. If multiple features apply, list them comma-separated.
-- normalized_name: Combine brand + model + family + variant (e.g., "MSI RTX 3060 Ventus OC")
+- brand: AIB manufacturer of the card (e.g., MSI, ASUS, Zotac, Gigabyte, EVGA)
+- model: GPU core model only (e.g., "RTX 3060", "RTX 4070 Ti", "RX 7700 XT")
+- family: MUST be one of:
+  Ventus, Twin Edge, Eagle, Windforce, Aero ITX, Phoenix, TUF, ROG Strix,
+  XLR8, Revel, Uprising, Epic-X, AMP, AMP White, Vision, XC, XC Black,
+  NB, BattleAx, iChill, EX, EXOC, SG, Ultra, White Edition, Sakura, Cute Edition.
+  If none match, use null.
 
-CRITICAL: Do NOT return null for any field. Use sensible defaults:
-- If family cannot be identified, use "Standard"
-- If variant is not specified, use "Standard"
-- If cooler_type cannot be determined, use "dual"
-- If special_features cannot be identified, use "None"
+- variant: Card-specific variant descriptor such as:
+  OC, LHR, White Edition, Black Edition, Gaming, Super, none.
+  (If no variant is explicitly stated, return null.)
+
+- vram_gb: Integer VRAM amount (e.g., 6, 8, 12, 16). Must be numeric only.
+- cooler_type: "single", "dual", or "triple" based on explicit fan count or product description.
+- product_title: Full product title from the retailer page.
+- retailer: Domain name of the store (e.g., "bestbuy.com", "newegg.com").
+- special_features: A comma-separated list of ONLY:
+  IceStorm, IceStorm 2.0, FireStorm Software, FREEZE Fan Stop, Active Fan Control,
+  Axial-Tech Fans, 0dB Technology, MaxContact, AURA Sync RGB, Dual BIOS,
+  Torx Fan 3.0, Torx Fan 4.0, Twin Frozr, Zero Frozr, TRI FROZR 2, Core Pipe,
+  Mystic Light RGB, Windforce Cooling, Alternate Spinning, 3D Active Fan,
+  Screen Cooling, RGB Fusion, EPIC-X RGB, iGame Center, FrostBlade Fans.
+  If none apply, return "None".
+
+- normalized_name: Combine brand + model + family + variant as available.
+  Example: "MSI RTX 3060 Ventus 2X OC".
+  Fields that are null should be omitted.
+
+Rules:
+- If a field is not explicitly present on the page OR a reliable source via web_search, return null.
+- Do NOT guess or infer technical details.
+- NEVER assume cooler_type or family if not explicitly stated.
+- special_features must only include the canonical list above.
 
 ---
 
