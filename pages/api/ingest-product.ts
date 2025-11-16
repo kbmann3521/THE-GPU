@@ -63,7 +63,7 @@ Extract ONLY the following fields:
 - cooler_type
 - product_title
 - retailer
-- normalized_name (brand + model + family + variant)
+- normalized_name (brand + model + variant)
 
 Return null for anything you cannot confirm explicitly.
 
