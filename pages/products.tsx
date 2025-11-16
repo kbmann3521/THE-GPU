@@ -16,6 +16,7 @@ interface Product {
   variant: string
   vram_gb: number
   cooler_type: string
+  retailer: string | null
   url: string
   created_at: string
   gpu_sentiment: Array<{
