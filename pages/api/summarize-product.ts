@@ -11,6 +11,27 @@ const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
 })
 
+function cleanTextContent(text: string | null | undefined): string {
+  if (!text) return ''
+
+  let cleaned = text
+
+  if (typeof cleaned === 'string') {
+    cleaned = cleaned
+      .replace(/^\[/, '')
+      .replace(/\]$/, '')
+      .replace(/^"/, '')
+      .replace(/"$/, '')
+      .replace(/\\"/g, '"')
+      .split(',')
+      .map(item => item.replace(/^["']|["']$/g, '').trim())
+      .filter(item => item.length > 0)
+      .join(', ')
+  }
+
+  return cleaned
+}
+
 const SUMMARIZATION_PROMPT = `You are an expert GPU sentiment analyzer.
 
 You have been given:
