@@ -170,36 +170,20 @@ export default async function handler(
 
     const prompt = INGESTION_PROMPT.replace("{{URL}}", url)
 
-    // Call OpenAI Responses API with web_search tool enabled for accurate product identification
-    const responsesResponse = await fetch("https://api.openai.com/v1/responses", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${openaiKey}`,
-      },
-      body: JSON.stringify({
-        model: "gpt-4o",
-        tools: [{ type: "web_search" }],
-        input: [
-          {
-            role: "user",
-            content: [{ type: "input_text", text: prompt }],
-          },
-        ],
-        max_output_tokens: 2000,
-        temperature: 0,
-        response_format: { type: "json_object" },
-      }),
+    // Call OpenAI Chat Completions with gpt-4o and anti-hallucination rules
+    const chatResponse = await openai.chat.completions.create({
+      model: "gpt-4o",
+      messages: [
+        {
+          role: "user",
+          content: prompt,
+        },
+      ],
+      temperature: 0,
+      response_format: { type: "json_object" },
     })
 
-    if (!responsesResponse.ok) {
-      const errorData = await responsesResponse.json()
-      console.error("Responses API error:", errorData)
-      return res.status(500).json({ error: `OpenAI Responses API error: ${responsesResponse.statusText}` })
-    }
-
-    const responsesData = await responsesResponse.json()
-    const content = responsesData.output_text
+    const content = chatResponse.choices[0].message.content
     if (!content) {
       return res.status(500).json({ error: "No response from OpenAI" })
     }
