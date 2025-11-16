@@ -70,6 +70,13 @@
   margin: 0;
 }
 
+.retailerName {
+  font-size: 12px;
+  color: #667eea;
+  margin: 4px 0 0 0;
+  font-weight: 500;
+}
+
 .trustScore {
   display: flex;
   flex-direction: column;
