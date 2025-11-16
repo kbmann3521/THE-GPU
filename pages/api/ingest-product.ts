@@ -190,12 +190,19 @@ export default async function handler(
     }
 
     const resultData = await response.json()
+    console.error("OpenAI Responses API response:", JSON.stringify(resultData, null, 2))
 
     let output: IngestionResult
     try {
-      output = JSON.parse(resultData.output_text)
+      const outputText = resultData.output_text || resultData.output || resultData.content || resultData.text
+      if (!outputText) {
+        console.error("No output found in response:", resultData)
+        return res.status(500).json({ error: "No output from model", details: resultData })
+      }
+      output = JSON.parse(typeof outputText === "string" ? outputText : JSON.stringify(outputText))
     } catch (e: any) {
-      return res.status(500).json({ error: "Invalid JSON from model" })
+      console.error("JSON parse error:", e, "input:", resultData)
+      return res.status(500).json({ error: `Invalid JSON from model: ${e.message}` })
     }
 
     // Insert product record
